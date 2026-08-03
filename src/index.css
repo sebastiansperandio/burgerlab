@@ -1,0 +1,52 @@
+/* ============================================================
+    index.css — BURGERLAB
+    Estilos globales. NO hace falta que toques nada de este archivo.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--fondo: #0f1115;
+	--fondo-panel: #171a21;
+	--fondo-panel-2: #1f232c;
+	--borde: #2b3140;
+	--texto: #e8eaf0;
+	--texto-suave: #98a1b3;
+	--amarillo: #ffc531;
+	--amarillo-oscuro: #d9a300;
+	--verde: #35d07f;
+	--rojo: #ff5f56;
+	--violeta: #8b7cff;
+
+	color-scheme: dark;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: radial-gradient(1200px 600px at 50% -10%, #1c212b 0%, var(--fondo) 60%);
+	background-attachment: fixed;
+	color: var(--texto);
+	font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+	min-height: 100vh;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+button {
+	font-family: inherit;
+}

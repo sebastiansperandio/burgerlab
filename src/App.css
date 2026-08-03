@@ -1,0 +1,491 @@
+/* ============================================================
+    App.css — BURGERLAB 🍔
+    TODAS las clases que necesitás ya están acá.
+    NO tenés que escribir CSS: tu trabajo es React.
+    (Si querés agregar algo tuyo al final, sos libre.)
+   ============================================================ */
+
+/* ---------- Layout general ---------- */
+
+.app {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 24px 20px 80px;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: 1.6fr 1fr;
+	gap: 20px;
+	align-items: start;
+}
+
+@media (max-width: 860px) {
+	.layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- Header ---------- */
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 20px 24px;
+	margin-bottom: 20px;
+	background: linear-gradient(135deg, #1d2029 0%, #14161c 100%);
+	border: 1px solid var(--borde);
+	border-radius: 16px;
+}
+
+.header__marca {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.header__logo {
+	font-size: 38px;
+	line-height: 1;
+}
+
+.header__titulo {
+	font-size: 26px;
+	font-weight: 800;
+	letter-spacing: -0.5px;
+}
+
+.header__subtitulo {
+	font-size: 13px;
+	color: var(--texto-suave);
+	margin-top: 2px;
+}
+
+.header__acciones {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* ---------- Paneles ---------- */
+
+.panel {
+	background: var(--fondo-panel);
+	border: 1px solid var(--borde);
+	border-radius: 16px;
+	padding: 20px;
+	margin-bottom: 20px;
+}
+
+.panel__titulo {
+	font-size: 17px;
+	font-weight: 700;
+	margin-bottom: 4px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	justify-content: space-between;
+}
+
+.panel__ayuda {
+	font-size: 13px;
+	color: var(--texto-suave);
+	margin-bottom: 16px;
+}
+
+/* El panel del pedido queda "pegado" mientras scrolleás */
+.panel--sticky {
+	position: sticky;
+	top: 20px;
+}
+
+/* ---------- Cards de producto ---------- */
+
+.grid-menu {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 16px;
+}
+
+.card {
+	background: var(--fondo-panel-2);
+	border: 1px solid var(--borde);
+	border-radius: 14px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+	transform: translateY(-3px);
+	border-color: #3b4356;
+}
+
+/* Agregale esta clase a la card cuando el producto no tenga stock */
+.card--agotada {
+	opacity: 0.5;
+	filter: grayscale(0.8);
+}
+
+.card__emoji {
+	font-size: 44px;
+	line-height: 1;
+}
+
+.card__nombre {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.card__desc {
+	font-size: 13px;
+	color: var(--texto-suave);
+	line-height: 1.45;
+}
+
+.card__precio {
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--amarillo);
+}
+
+.card__pie {
+	margin-top: auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+/* ---------- Tags / etiquetas ---------- */
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.tag {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	padding: 4px 8px;
+	border-radius: 999px;
+	background: #2c3242;
+	color: var(--texto-suave);
+}
+
+.tag--nuevo {
+	background: rgba(139, 124, 255, 0.18);
+	color: var(--violeta);
+}
+
+.tag--agotado {
+	background: rgba(255, 95, 86, 0.15);
+	color: var(--rojo);
+}
+
+.tag--picante {
+	background: rgba(255, 145, 60, 0.15);
+	color: #ff913c;
+}
+
+/* ---------- Badge de estado (abierto / cerrado) ---------- */
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	font-weight: 700;
+	padding: 7px 14px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+}
+
+.badge--abierto {
+	background: rgba(53, 208, 127, 0.12);
+	color: var(--verde);
+	border-color: rgba(53, 208, 127, 0.35);
+}
+
+.badge--cerrado {
+	background: rgba(255, 95, 86, 0.12);
+	color: var(--rojo);
+	border-color: rgba(255, 95, 86, 0.35);
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+	border: 1px solid var(--borde);
+	background: var(--fondo-panel-2);
+	color: var(--texto);
+	font-size: 14px;
+	font-weight: 600;
+	padding: 10px 16px;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover:not(:disabled) {
+	filter: brightness(1.18);
+}
+
+.btn:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+.btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.btn--primario {
+	background: var(--amarillo);
+	border-color: var(--amarillo-oscuro);
+	color: #221a00;
+}
+
+.btn--peligro {
+	background: rgba(255, 95, 86, 0.14);
+	border-color: rgba(255, 95, 86, 0.4);
+	color: var(--rojo);
+}
+
+.btn--fantasma {
+	background: transparent;
+}
+
+.btn--sm {
+	font-size: 12px;
+	padding: 6px 10px;
+	border-radius: 8px;
+}
+
+.btn--block {
+	width: 100%;
+	display: block;
+}
+
+/* ---------- Lista del pedido ---------- */
+
+.lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.lista__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	background: var(--fondo-panel-2);
+	border: 1px solid var(--borde);
+	border-radius: 10px;
+	padding: 10px 12px;
+	font-size: 14px;
+}
+
+.lista__nombre {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.lista__precio {
+	color: var(--amarillo);
+	font-weight: 700;
+	margin-left: auto;
+	margin-right: 10px;
+}
+
+.vacio {
+	text-align: center;
+	color: var(--texto-suave);
+	font-size: 14px;
+	padding: 26px 10px;
+	border: 1px dashed var(--borde);
+	border-radius: 12px;
+}
+
+/* ---------- Formulario ---------- */
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.campo {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.label {
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: var(--texto-suave);
+}
+
+.input,
+.textarea,
+.select {
+	width: 100%;
+	background: var(--fondo-panel-2);
+	border: 1px solid var(--borde);
+	border-radius: 10px;
+	padding: 10px 12px;
+	color: var(--texto);
+	font-size: 14px;
+	font-family: inherit;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+	outline: none;
+	border-color: var(--amarillo);
+}
+
+.textarea {
+	min-height: 76px;
+	resize: vertical;
+}
+
+.contador {
+	font-size: 12px;
+	color: var(--texto-suave);
+	text-align: right;
+}
+
+/* Poné esta clase cuando el texto se pasa del máximo */
+.contador--error {
+	color: var(--rojo);
+	font-weight: 700;
+}
+
+/* ---------- Totales / resumen ---------- */
+
+.total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px dashed var(--borde);
+}
+
+.total__label {
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: var(--texto-suave);
+}
+
+.total__valor {
+	font-size: 28px;
+	font-weight: 800;
+	color: var(--amarillo);
+}
+
+/* ---------- Ticket final ---------- */
+
+.ticket {
+	background: #fdfaf2;
+	color: #221a00;
+	border-radius: 12px;
+	padding: 20px;
+	font-family: 'Courier New', monospace;
+	line-height: 1.7;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.ticket__titulo {
+	text-align: center;
+	font-weight: 800;
+	font-size: 17px;
+	letter-spacing: 1px;
+	border-bottom: 2px dashed #221a00;
+	padding-bottom: 10px;
+	margin-bottom: 12px;
+}
+
+.ticket__linea {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 14px;
+}
+
+.ticket__total {
+	border-top: 2px dashed #221a00;
+	margin-top: 12px;
+	padding-top: 10px;
+	font-weight: 800;
+	font-size: 16px;
+}
+
+/* ---------- Avisos ---------- */
+
+.aviso {
+	border-radius: 12px;
+	padding: 12px 14px;
+	font-size: 14px;
+	margin-bottom: 16px;
+	border: 1px solid transparent;
+}
+
+.aviso--ok {
+	background: rgba(53, 208, 127, 0.1);
+	border-color: rgba(53, 208, 127, 0.3);
+	color: var(--verde);
+}
+
+.aviso--error {
+	background: rgba(255, 95, 86, 0.1);
+	border-color: rgba(255, 95, 86, 0.3);
+	color: var(--rojo);
+}
+
+.aviso--info {
+	background: rgba(139, 124, 255, 0.1);
+	border-color: rgba(139, 124, 255, 0.3);
+	color: var(--violeta);
+}
+
+/* ---------- Utilidades sueltas ---------- */
+
+.fila {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.fila--entre {
+	justify-content: space-between;
+}
+
+.suave {
+	color: var(--texto-suave);
+	font-size: 13px;
+}
+
+.mt-16 {
+	margin-top: 16px;
+}
