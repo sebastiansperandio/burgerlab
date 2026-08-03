@@ -1,9 +1,5 @@
 
 export default function Buton({children, estilo, size, onClick, disabled, ...rest}) {
-
-    const {isOpen} = rest
-
-    console.log(isOpen)
     
     return (
         <button 

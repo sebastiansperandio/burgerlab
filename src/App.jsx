@@ -1,5 +1,6 @@
 import Header from './components/Header'
 import Productos from './components/TarjetaProducto'
+import {MENU} from './data/menu'
 import './App.css'
 import { useState } from 'react'
 
@@ -27,7 +28,7 @@ function App() {
               </div>
               <p className="panel__ayuda">Tocá un producto para sumarlo al pedido.</p>
               <div className="grid-menu">
-                <Productos isOpen={isOpen}/>
+                <Productos isOpen={isOpen} combos={MENU}/>
               </div>
             </section>
           </div>

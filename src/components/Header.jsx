@@ -24,7 +24,6 @@ export default function Header({isOpen, toggleIsOpen}) {
                     isOpen={isOpen} 
                     toggleIsOpen={toggleIsOpen}
                     estilo={'primario'}
-                    size={'sm'}
                     >
                         {isOpen ? 'Cerrar Cocina' : 'Abrir Cocina'}
                 </Buton>
