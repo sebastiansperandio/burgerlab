@@ -7,6 +7,7 @@ export default function Productos({combos, isOpen}){
         return precio.toLocaleString('es-AR')
     }
 
+
     return (
 
         combos.map( (combo) => (  
@@ -23,7 +24,6 @@ export default function Productos({combos, isOpen}){
 
                     <div className="card__pie">
                         <span className="card__precio"> $ {monedaLocal(combo.precio)}</span>
-
                         <Buton
                             estilo={'primario'}
                             size={'sm'}
