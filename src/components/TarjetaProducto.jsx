@@ -1,11 +1,7 @@
 import Buton from "./Button"
 
 
-export default function Productos({combos, isOpen}){
-
-    function monedaLocal(precio){
-        return precio.toLocaleString('es-AR')
-    }
+export default function Productos({combos, isOpen, monedaLocal, agregar}){
 
 
     return (
@@ -28,6 +24,7 @@ export default function Productos({combos, isOpen}){
                             estilo={'primario'}
                             size={'sm'}
                             disabled={!isOpen}
+                            onClick={() => agregar(combo)}
                         >
                             Agregar
                         </Buton>
