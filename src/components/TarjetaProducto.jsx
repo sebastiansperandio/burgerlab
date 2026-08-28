@@ -12,7 +12,13 @@ export default function Productos({combos, isOpen, monedaLocal, agregar}){
                     <div className="card__nombre">{combo.nombre}</div>
     
                     <div className="tags">
-                        <span className={`tag ${combo.nombre === 'Dragón Picante' ? 'tag--picante' : ''}`}>{combo.etiquetas}</span>
+                        {combo.etiquetas.map((etiqueta) => (
+                            <span 
+                                key={etiqueta}
+                                className={`tag tag--${etiqueta}`}>
+                                    {etiqueta}
+                                </span>
+                        ))}
                         {combo.esNueva && <span className="tag tag--nuevo">Nuevo</span>}
                     </div>
 
@@ -23,7 +29,7 @@ export default function Productos({combos, isOpen, monedaLocal, agregar}){
                         <Buton
                             estilo={'primario'}
                             size={'sm'}
-                            disabled={!isOpen}
+                            disabled={!isOpen || !combo.hayStock}
                             onClick={() => agregar(combo)}
                         >
                             Agregar
